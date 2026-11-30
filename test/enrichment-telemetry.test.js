@@ -38,3 +38,9 @@ test('treats latency bucket boundaries as exclusive upper bounds', () => {
   assert.equal(bucketFor(250), 'slow');
   assert.equal(bucketFor(1000), 'critical');
 });
+
+test('tags enrichment events with the card network family', () => {
+  assert.equal(recordEnrichmentOutcome({paymentMethod: {instrumentType: 'CARD', network: 'visa'}, latencyMs: 20}).networkFamily, 'global');
+  assert.equal(recordEnrichmentOutcome({paymentMethod: {instrumentType: 'CARD', network: 'RUPAY'}, latencyMs: 20}).networkFamily, 'domestic');
+  assert.equal(recordEnrichmentOutcome({paymentMethod: {instrumentType: 'CARD'}, latencyMs: 20}).networkFamily, 'unknown');
+});
